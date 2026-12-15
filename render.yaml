@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: bale-pinterest-downloader
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    numInstances: 1
+    disk:
+      name: bale-pinterest-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BALE_BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
